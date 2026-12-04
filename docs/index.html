@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emoji WASM Coder v1.0.0 — Safe Emoji-HTML, Real LEB128 WASM &amp; Stego Codec</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #060b14;
+      --panel: #0d1626;
+      --alt: #08101c;
+      --border: #1e2d44;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.45; }
+    .shell { max-width: 1280px; margin: 0 auto; display: grid; gap: 12px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    h1 { margin: 0; font-size: 1.15rem; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 0.8rem; }
+    .pill { padding: 4px 10px; border-radius: 999px; font-family: var(--mono); font-size: 0.78rem; border: 1px solid rgba(34,197,94,0.5); color: #86efac; background: rgba(34,197,94,0.14); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: var(--alt); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; cursor: pointer; font-weight: 600; font-size: 0.84rem;
+    }
+    .tab-btn.active { background: #0369a1; border-color: #38bdf8; color: #fff; }
+    .panel { display: none; flex-direction: column; gap: 10px; }
+    .panel.active { display: flex; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, input, textarea {
+      background: var(--alt); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 10px; font-size: 0.84rem;
+    }
+    textarea { width: 100%; min-height: 82px; font-family: var(--mono); }
+    button { cursor: pointer; font-weight: 600; }
+    button.good { background: #15803d; border-color: #16a34a; color: #fff; }
+    button.primary { background: #0369a1; border-color: #0284c7; color: #fff; }
+    iframe { width: 100%; height: 180px; border: 1px solid var(--border); border-radius: 8px; background: #040811; }
+    pre {
+      margin: 0; background: #040811; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; font-family: var(--mono); font-size: 0.77rem; overflow: auto; max-height: 220px;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 0.76rem; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="card">
+      <div>
+        <h1>Emoji WASM Coder v1.0.0 — Safe Emoji-HTML, Real LEB128 WASM &amp; Stego Codec</h1>
+        <div class="sub">Zero-XSS Emoji DSL · Native WebAssembly.instantiate() · Lossless Variation-Selector &amp; TGCA Codecs · Ed25519 Receipts</div>
+      </div>
+      <span id="statusBadge" class="pill">COMPILER &amp; WASM READY</span>
+    </header>
+
+    <section class="tabs">
+      <button class="tab-btn active" data-tab="html">1. Emoji → Safe HTML Studio</button>
+      <button class="tab-btn" data-tab="wasm">2. Emoji → Real .wasm &amp; WAT</button>
+      <button class="tab-btn" data-tab="codec">3. Variation-Selector &amp; TGCA + Ed25519</button>
+    </section>
+
+    <section class="card">
+      <!-- TAB 1 -->
+      <div id="tab-html" class="panel active">
+        <div class="controls">
+          <label>Custom Macro (`🚀`): <input id="macroInput" type="text" value="🃏{Macro Card Ready}" style="min-width: 210px; font-family: var(--mono);" /></label>
+          <button id="btnCompileHtml" class="good">Compile &amp; Preview</button>
+        </div>
+        <textarea id="htmlSourceInput">📦.hero > 1⃣ 🆙{Build with Emoji} + 📄 🔎{Modifier text preserved!} + 🚀</textarea>
+        <iframe id="htmlPreviewFrame" sandbox="" title="Live preview"></iframe>
+        <pre id="htmlOutput"></pre>
+      </div>
+
+      <!-- TAB 2 -->
+      <div id="tab-wasm" class="panel">
+        <div class="controls">
+          <button id="btnRunWasm" class="good">Compile &amp; Run Native WebAssembly</button>
+          <button id="btnWasmPreset2" class="primary">Preset: (3 + 4) * 5 = 35</button>
+          <button id="btnDownloadWasm">Download .wasm</button>
+        </div>
+        <input id="wasmSourceInput" type="text" value="🔢6 🔢7 ✖️ 🔢10 ➕" style="font-family: var(--mono);" />
+        <pre id="wasmOutput"></pre>
+      </div>
+
+      <!-- TAB 3 -->
+      <div id="tab-codec" class="panel">
+        <div class="controls">
+          <label>Carrier: <input id="carrierInput" type="text" value="🧠" style="width: 60px;" /></label>
+          <label>Secret UTF-8 Payload: <input id="secretInput" type="text" value="Batch08_ZeroTrust_2026" style="min-width: 230px; font-family: var(--mono);" /></label>
+          <button id="btnRoundtripStego" class="good">Embed → Reveal Stego</button>
+          <button id="btnRoundtripTgca" class="primary">TGCA Binary Roundtrip</button>
+          <button id="btnSignReceipt">Sign Ed25519 Receipt</button>
+        </div>
+        <pre id="codecOutput"></pre>
+      </div>
+    </section>
+
+    <footer>
+      eyeoverthink/emoji-wasm-coder v1.0.0 · Apache-2.0 · Zero dependencies · Zero external network calls
+    </footer>
+  </div>
+
+  <script type="module">
+    import {
+      compileEmojiHtml,
+      runEmojiWasm,
+      embedVariationSelectors,
+      revealVariationSelectors,
+      auditStegoCarriers,
+      encodeTgca,
+      decodeTgca,
+      sealArtifactReceipt,
+      verifyArtifactReceipt,
+    } from "./emoji-wasm-coder.js";
+
+    let lastWasmBytes = null;
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    function runHtmlUI() {
+      try {
+        const src = document.getElementById("htmlSourceInput").value;
+        const macroVal = document.getElementById("macroInput").value;
+        const res = compileEmojiHtml(src, { "🚀": macroVal });
+        document.getElementById("htmlPreviewFrame").srcdoc = res.fullDocument;
+        document.getElementById("htmlOutput").textContent = JSON.stringify(
+          { ok: res.ok, nodeCount: res.nodeCount, macrosApplied: res.macrosApplied, html: res.html },
+          null,
+          2,
+        );
+      } catch (err) {
+        document.getElementById("htmlOutput").textContent = JSON.stringify({ ok: false, error: err.message }, null, 2);
+      }
+    }
+    document.getElementById("btnCompileHtml").addEventListener("click", runHtmlUI);
+
+    async function runWasmUI() {
+      try {
+        const res = await runEmojiWasm(document.getElementById("wasmSourceInput").value);
+        lastWasmBytes = res.wasmBytes;
+        document.getElementById("wasmOutput").textContent = JSON.stringify(
+          {
+            ok: res.ok,
+            result: res.result,
+            byteLength: res.wasmBytes.length,
+            magicHex: res.wasmHex.slice(0, 16),
+            instructionCount: res.instructionCount,
+            wat: res.wat,
+          },
+          null,
+          2,
+        );
+      } catch (err) {
+        document.getElementById("wasmOutput").textContent = JSON.stringify({ ok: false, error: err.message }, null, 2);
+      }
+    }
+    document.getElementById("btnRunWasm").addEventListener("click", runWasmUI);
+    document.getElementById("btnWasmPreset2").addEventListener("click", () => {
+      document.getElementById("wasmSourceInput").value = "🔢3 🔢4 ➕ 🔢5 ✖️";
+      runWasmUI();
+    });
+    document.getElementById("btnDownloadWasm").addEventListener("click", () => {
+      if (!lastWasmBytes) return;
+      const url = URL.createObjectURL(new Blob([lastWasmBytes], { type: "application/wasm" }));
+      const a = document.createElement("a");
+      a.href = url; a.download = "emoji-program.wasm"; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    function runStegoUI() {
+      const carrier = document.getElementById("carrierInput").value;
+      const secret = document.getElementById("secretInput").value;
+      const emb = embedVariationSelectors(carrier, secret);
+      const rev = revealVariationSelectors(emb.encodedText);
+      const audit = auditStegoCarriers(emb.encodedText);
+      document.getElementById("codecOutput").textContent = JSON.stringify(
+        { mode: "VARIATION_SELECTOR_ROUNDTRIP", encodedLengthBytes: emb.encodedByteLength, recoveredSecret: rev.secretText, exactMatch: rev.secretText === secret, audit },
+        null,
+        2,
+      );
+    }
+    document.getElementById("btnRoundtripStego").addEventListener("click", runStegoUI);
+    document.getElementById("btnRoundtripTgca").addEventListener("click", () => {
+      const secret = document.getElementById("secretInput").value;
+      const tgca = encodeTgca(secret);
+      const decoded = new TextDecoder().decode(decodeTgca(tgca));
+      document.getElementById("codecOutput").textContent = JSON.stringify(
+        { mode: "TGCA_2BIT_ROUNDTRIP", baseCount: tgca.length, tgcaPreview: tgca.slice(0, 48), decodedText: decoded, exactMatch: decoded === secret },
+        null,
+        2,
+      );
+    });
+    document.getElementById("btnSignReceipt").addEventListener("click", async () => {
+      const secret = document.getElementById("secretInput").value;
+      const receipt = await sealArtifactReceipt({ secretLength: secret.length, tgcaLength: encodeTgca(secret).length });
+      const verified = await verifyArtifactReceipt(receipt);
+      document.getElementById("codecOutput").textContent = JSON.stringify(
+        { edFxTag: receipt.edFxTag, verified, payload: receipt.payload },
+        null,
+        2,
+      );
+    });
+
+    runHtmlUI();
+    runWasmUI();
+    runStegoUI();
+  </script>
+</body>
+</html>

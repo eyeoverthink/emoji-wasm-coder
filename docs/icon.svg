@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#060b14"/>
+  <rect x="8" y="8" width="48" height="48" rx="8" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="32" y="39" text-anchor="middle" fill="#22c55e" font-size="22" font-family="monospace" font-weight="bold">WSM</text>
+</svg>
