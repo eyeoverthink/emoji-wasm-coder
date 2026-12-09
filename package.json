@@ -1,19 +1,22 @@
 {
-  "name": "emoji-wasm-coder",
-  "version": "1.0.0",
-  "type": "module",
-  "description": "Zero-dependency Emoji-to-HTML safe compiler, Emoji-to-LEB128 WebAssembly (.wasm) + WAT compiler, Unicode Variation-Selector stego codec, 2-bit TGCA binary codec, and WebCrypto Ed25519 receipts.",
-  "license": "Apache-2.0",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/eyeoverthink/emoji-wasm-coder.git"
-  },
-  "homepage": "https://eyeoverthink.github.io/emoji-wasm-coder/",
-  "main": "src/emoji-wasm-coder.js",
-  "scripts": {
-    "test": "node --test test/emoji-wasm.test.js"
-  },
-  "engines": {
-    "node": ">=20.0.0"
-  }
+    "name":  "@eyeoverthink/emoji-wasm-coder",
+    "version":  "1.0.0",
+    "type":  "module",
+    "description":  "Zero-dependency Emoji-to-HTML safe compiler, Emoji-to-LEB128 WebAssembly (.wasm) + WAT compiler, Unicode Variation-Selector stego codec, 2-bit TGCA binary codec, and WebCrypto Ed25519 receipts.",
+    "license":  "Apache-2.0",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/eyeoverthink/emoji-wasm-coder.git"
+                   },
+    "homepage":  "https://eyeoverthink.github.io/emoji-wasm-coder/",
+    "main":  "src/emoji-wasm-coder.js",
+    "scripts":  {
+                    "test":  "node --test test/emoji-wasm.test.js"
+                },
+    "engines":  {
+                    "node":  "\u003e=20.0.0"
+                },
+    "publishConfig":  {
+                          "access":  "public"
+                      }
 }
